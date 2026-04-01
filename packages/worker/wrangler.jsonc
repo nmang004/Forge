@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "forge-extractor",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-03-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Paid plan required for 1,000 subrequest limit
+  // Free tier caps at 6 subrequests per invocation
+
+  "vars": {
+    "MAX_CONCURRENT_FETCHES": "5",
+    "FETCH_TIMEOUT_MS": "5000",
+    "CHUNK_SIZE": "10"
+  },
+
+  // Source maps for meaningful stack traces in logs
+  "upload_source_maps": true
+
+  // Secrets (set via wrangler secret put):
+  // HMAC_SECRET - shared with Vercel for callback authentication
+  // CALLBACK_BASE_URL - e.g., https://forge.vercel.app/api/jobs
+
+  // Browser rendering (optional, for SPA fallback):
+  // "browser": { "binding": "BROWSER" }
+}
